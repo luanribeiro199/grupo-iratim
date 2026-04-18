@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead de Interessado",
+      "description": "Informações de contato de interessados nos produtos.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Nome completo" },
+        "email": { "type": "string", "format": "email", "description": "E-mail de contato" },
+        "phone": { "type": "string", "description": "Telefone ou WhatsApp" },
+        "product": { "type": "string", "description": "Produto de interesse" },
+        "message": { "type": "string", "description": "Mensagem ou detalhes adicionais" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Data de envio" }
+      },
+      "required": ["name", "email", "phone", "product", "createdAt"]
+    },
+    "JobApplication": {
+      "title": "Candidatura de Emprego",
+      "description": "Informações de candidatos para o Trabalhe Conosco.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Nome completo" },
+        "email": { "type": "string", "format": "email", "description": "E-mail de contato" },
+        "phone": { "type": "string", "description": "Telefone ou WhatsApp" },
+        "area": { "type": "string", "description": "Área de interesse (ex: Produção, ADM)" },
+        "resumeUrl": { "type": "string", "description": "Caminho ou link para o currículo (se aplicável futuramente)" },
+        "experience": { "type": "string", "description": "Breve resumo da experiência" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Data de envio" }
+      },
+      "required": ["name", "email", "phone", "area", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Coleção de leads de interessados em produtos."
+    },
+    "/applications/{appId}": {
+      "schema": "JobApplication",
+      "description": "Coleção de candidaturas enviadas pelo trabalhe conosco."
+    }
+  }
+}

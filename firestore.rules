@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catch-all deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+
+    // Leads Collection
+    match /leads/{leadId} {
+      allow create: if (
+        isValidId(leadId) &&
+        incoming().name is string && incoming().name.size() > 0 && incoming().name.size() <= 200 &&
+        incoming().email is string && incoming().email.size() > 0 && incoming().email.size() <= 200 &&
+        incoming().phone is string && incoming().phone.size() > 0 && incoming().phone.size() <= 50 &&
+        incoming().product is string && incoming().product.size() > 0 && incoming().product.size() <= 100 &&
+        incoming().message is string && incoming().message.size() <= 1000 &&
+        incoming().createdAt == request.time
+      );
+      // Reads only for potential future admin panel (requires auth setup)
+      allow read: if false; 
+    }
+
+    // Applications Collection
+    match /applications/{appId} {
+      allow create: if (
+        isValidId(appId) &&
+        incoming().name is string && incoming().name.size() > 0 && incoming().name.size() <= 200 &&
+        incoming().email is string && incoming().email.size() > 0 && incoming().email.size() <= 200 &&
+        incoming().phone is string && incoming().phone.size() > 0 && incoming().phone.size() <= 50 &&
+        incoming().area is string && incoming().area.size() > 0 && incoming().area.size() <= 100 &&
+        incoming().experience is string && incoming().experience.size() <= 2000 &&
+        incoming().createdAt == request.time
+      );
+      allow read: if false;
+    }
+  }
+}

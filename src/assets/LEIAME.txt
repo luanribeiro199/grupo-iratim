@@ -1,0 +1,2 @@
+Esta pasta é destinada para imagens, vídeos e outros assets que serão processados pelo Vite.
+As imagens colocadas aqui devem ser importadas no código via JS/TS.
